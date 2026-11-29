@@ -1,49 +1,69 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Password Methods</title>
-	<link rel="stylesheet" href="{{ url_for('static', filename='../static/style.css') }}">
+	<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 	<h1>Password Methods</h1>
+	<p class="note">A teaching demo comparing three ways to store passwords. V1 (plaintext) and V2 (unsalted SHA-256) are deliberately weak. V3 (salted PBKDF2) is the recommended approach. Don't use real passwords here.</p>
 
-	<!-- Signup V1: Plaintext Passwords -->
+	<!-- V1: Plaintext Passwords -->
 	<h2>Signup V1: Plaintext Passwords</h2>
 	<form action="{{ url_for('signup_v1') }}" method="post">
-		<label for="username">Username:</label>
-		<input type="text" id="username" name="username" required>
-		<label for="password">Password:</label>
-		<input type="password" id="password" name="password" required>
+		<label for="signup_v1-username">Username:</label>
+		<input type="text" id="signup_v1-username" name="username" autocomplete="username" required>
+		<label for="signup_v1-password">Password:</label>
+		<input type="password" id="signup_v1-password" name="password" required>
 		<input type="submit" value="Signup">
 	</form>
 
-	<!-- Login V1: Plaintext Passwords -->
 	<h2>Login V1: Plaintext Passwords</h2>
 	<form action="{{ url_for('login_v1') }}" method="post">
-		<label for="username">Username:</label>
-		<input type="text" id="username" name="username" required>
-		<label for="password">Password:</label>
-		<input type="password" id="password" name="password" required>
+		<label for="login_v1-username">Username:</label>
+		<input type="text" id="login_v1-username" name="username" autocomplete="username" required>
+		<label for="login_v1-password">Password:</label>
+		<input type="password" id="login_v1-password" name="password" required>
 		<input type="submit" value="Login">
 	</form>
 
-	<!-- Signup V2: Hashed Passwords -->
+	<!-- V2: Hashed Passwords -->
 	<h2>Signup V2: Hashed Passwords</h2>
 	<form action="{{ url_for('signup_v2') }}" method="post">
-		<label for="username">Username:</label>
-		<input type="text" id="username" name="username" required>
-		<label for="password">Password:</label>
-		<input type="password" id="password" name="password" required>
+		<label for="signup_v2-username">Username:</label>
+		<input type="text" id="signup_v2-username" name="username" autocomplete="username" required>
+		<label for="signup_v2-password">Password:</label>
+		<input type="password" id="signup_v2-password" name="password" required>
 		<input type="submit" value="Signup">
 	</form>
 
-	<!-- Login V2: Hashed Passwords -->
 	<h2>Login V2: Hashed Passwords</h2>
 	<form action="{{ url_for('login_v2') }}" method="post">
-		<label for="username">Username:</label>
-		<input type="text" id="username" name="username" required>
-		<label for="password">Password:</label>
-		<input type="password" id="password" name="password" required>
+		<label for="login_v2-username">Username:</label>
+		<input type="text" id="login_v2-username" name="username" autocomplete="username" required>
+		<label for="login_v2-password">Password:</label>
+		<input type="password" id="login_v2-password" name="password" required>
+		<input type="submit" value="Login">
+	</form>
+
+	<!-- V3: Salted Hashed Passwords -->
+	<h2>Signup V3: Salted Hashed Passwords (recommended)</h2>
+	<form action="{{ url_for('signup_v3') }}" method="post">
+		<label for="signup_v3-username">Username:</label>
+		<input type="text" id="signup_v3-username" name="username" autocomplete="username" required>
+		<label for="signup_v3-password">Password:</label>
+		<input type="password" id="signup_v3-password" name="password" required>
+		<input type="submit" value="Signup">
+	</form>
+
+	<h2>Login V3: Salted Hashed Passwords (recommended)</h2>
+	<form action="{{ url_for('login_v3') }}" method="post">
+		<label for="login_v3-username">Username:</label>
+		<input type="text" id="login_v3-username" name="username" autocomplete="username" required>
+		<label for="login_v3-password">Password:</label>
+		<input type="password" id="login_v3-password" name="password" required>
 		<input type="submit" value="Login">
 	</form>
 </body>
