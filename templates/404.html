@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Page Not Found</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+	<h2>Page not found</h2>
+	<p class="center"><img src="{{ url_for('static', filename='images/404errorpageimage.jpg') }}" alt="Page not found" class="error-image"></p>
+	<p>Click <a href="{{ url_for('index') }}">HERE</a> to go back to the main page.</p>
+</body>
+</html>
